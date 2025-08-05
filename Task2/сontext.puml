@@ -1,0 +1,33 @@
+@startuml
+title Bank context container
+
+left to right direction
+
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/master/C4_Component.puml
+
+
+Person(user, "Пользователь", "Клиент Медикаменте")
+System_Boundary(b, "контур Медикаменте") {
+System_Boundary(s, "Слой безопасности") {
+    System(keyCloak, "Keyclocak", "IDP для внутренних сервисов. Выдает доступ до данных с тегами")
+    System(AD, "Active Directory", "Хранит учетки сотрудников и предоставляют ее с помощью LDAP")
+    System(Onetrust, "One trust", "Управление согласиями на обработку ПД и тегирование")
+}
+Person(doctor, "Врач")
+Person(admin, "Администратор рецепшена")
+System(medicamente, "Medicamente software System", "MVP сервис для по")
+
+}
+
+
+Rel(user, medicamente, "Записывается к врачу")
+Rel(doctor, keyCloak, "Авторизуется через")
+Rel(admin, keyCloak, "Авторизуется через")
+Rel(doctor, medicamente, "Работает через")
+Rel(admin, medicamente, "Работает через")
+Rel(keyCloak, AD, "Берет данные по LDAP")
+Rel(Onetrust, medicamente, "Тегирует ПД и управляет согласиями")
+
+
+
+@enduml
